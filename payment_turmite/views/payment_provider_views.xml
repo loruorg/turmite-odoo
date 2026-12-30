@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">Turmite Provider Form</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form" />
+        <field name="arch" type="xml">
+            <group name="provider_credentials" position="inside">
+                <field
+                    name="turmite_url"
+                    placeholder="https://pay.example.com"
+                    invisible="code != 'turmite'"
+                    required="code == 'turmite' and is_live"
+                />
+                <field
+                    name="turmite_api_key"
+                    string="API Key"
+                    widget="password"
+                    invisible="code != 'turmite'"
+                    required="code == 'turmite' and is_live"
+                />
+                <field
+                    name="turmite_ipn_secret"
+                    string="IPN Secret"
+                    widget="password"
+                    invisible="code != 'turmite'"
+                    required="code == 'turmite' and is_live"
+                />
+            </group>
+        </field>
+    </record>
+</odoo>

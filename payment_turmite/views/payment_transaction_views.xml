@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="payment_transaction_form" model="ir.ui.view">
+        <field name="name">Turmite Transaction Form</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_form" />
+        <field name="arch" type="xml">
+            <field name="provider_reference" position="after">
+                <field name="turmite_invoice_id" invisible="not turmite_invoice_id" />
+                <field name="turmite_invoice_url" widget="url" invisible="not turmite_invoice_id" />
+                <field name="turmite_payment_status" invisible="not turmite_payment_status" />
+                <field name="turmite_amount_received" invisible="not turmite_amount_received" />
+            </field>
+        </field>
+    </record>
+</odoo>
