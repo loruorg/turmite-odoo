@@ -4,6 +4,6 @@
         <field name="name">Crypto</field>
         <field name="code">turmite</field>
         <field name="active" eval="False" />
-        <field name="image" type="bytes" file="payment_turmite/static/img/turmite.png" />
+        <field name="image" type="base64" file="payment_turmite/static/img/turmite.png" />
     </record>
 </odoo>
