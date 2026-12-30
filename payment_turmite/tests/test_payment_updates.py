@@ -32,6 +32,16 @@ class TestPaymentUpdates(TurmiteCommon):
         self.apply_payment(tx, "finished")
         self.assertEqual(tx.state, "done")
 
+    def test_a_late_delivery_does_not_change_a_newer_status(self):
+        tx = self.create_turmite_transaction()
+        self.apply_payment(tx, "partially_paid", updated_at="2026-10-23T12:14:03.512Z")
+        self.apply_payment(tx, "confirming", updated_at="2026-10-23T12:13:59.001Z")
+        self.assertEqual(tx.turmite_payment_status, "partially_paid")
+        self.apply_payment(tx, "confirming", updated_at="2026-10-23T12:20:00.000Z")
+        self.assertEqual(tx.turmite_payment_status, "confirming")
+        self.apply_payment(tx, "finished", updated_at="2026-10-23T12:19:00.000Z")
+        self.assertEqual(tx.state, "done")
+
     def test_an_expired_payment_can_still_finish(self):
         tx = self.create_turmite_transaction()
         self.apply_payment(tx, "expired", actually_paid="0")
