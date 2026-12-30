@@ -46,7 +46,7 @@ class TurmiteWebhook(http.Controller):
         if not tx_sudo:
             _logger.warning("Turmite payment %s has no transaction here.", payment["payment_id"])
             return self._answer(404, "The order was not found.")
-        tx_sudo._process("turmite", payment)
+        tx_sudo._process_notification_data(payment)
         return self._answer(200)
 
     def _answer(self, status, error=None):

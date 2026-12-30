@@ -2,6 +2,7 @@ import logging
 from decimal import Decimal, InvalidOperation
 
 from odoo import fields, models
+from odoo.exceptions import ValidationError
 
 from ..tools.api import TurmiteError, create_invoice
 from ..tools.ipn import is_older_payment
@@ -28,10 +29,10 @@ class PaymentTransaction(models.Model):
             invoice_id, invoice_url = self._turmite_create_invoice()
         except TurmiteError as error:
             _logger.error("The Turmite invoice of transaction %s failed: %s.", self.reference, error)
-            self._set_error(
+            # The checkout of Odoo 18 shows the text of an exception, but not the state of the transaction.
+            raise ValidationError(
                 self.env._("The crypto payment could not start. Try again, or select a different payment method.")
-            )
-            return {}
+            ) from error
         self.write({"turmite_invoice_id": invoice_id, "turmite_invoice_url": invoice_url})
         return {"api_url": invoice_url}
 
@@ -56,28 +57,19 @@ class PaymentTransaction(models.Model):
 
     # === Payment updates === #
 
-    def _extract_amount_data(self, payment_data):
-        """Override of `payment` to skip its amount check.
-
-        `_apply_updates` checks the amount, the currency and the invoice before it changes the state.
-        """
-        if self.provider_code != "turmite":
-            return super()._extract_amount_data(payment_data)
-        return None
-
-    def _apply_updates(self, payment_data):
+    def _process_notification_data(self, notification_data):
         """Override of `payment` to update the transaction from a Turmite payment object."""
+        super()._process_notification_data(notification_data)
         if self.provider_code != "turmite":
-            super()._apply_updates(payment_data)
             return
 
-        differences = self._turmite_find_differences(payment_data)
+        differences = self._turmite_find_differences(notification_data)
         if differences:
-            self._turmite_report_differences(payment_data, differences)
+            self._turmite_report_differences(notification_data, differences)
         elif self.state == "done":
-            self._turmite_update_paid(payment_data)
+            self._turmite_update_paid(notification_data)
         else:
-            self._turmite_update_unpaid(payment_data)
+            self._turmite_update_unpaid(notification_data)
 
     def _turmite_find_differences(self, payment):
         """Return the names of the fields of a payment that do not agree with the transaction."""

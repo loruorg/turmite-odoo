@@ -1,7 +1,7 @@
 {
     "name": "Turmite Crypto Payments",
     "summary": "Take Bitcoin, Monero, USDT and USDC in Odoo through your own Turmite server",
-    "version": "19.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Accounting/Payment Providers",
     "author": "Turmite",
     "website": "https://turmite.com",

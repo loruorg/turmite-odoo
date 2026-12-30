@@ -46,12 +46,6 @@ class PaymentProvider(models.Model):
             return super()._get_default_payment_method_codes()
         return {"turmite"}
 
-    def _get_reset_values(self):
-        """Override of `payment` to remove the Turmite credentials on a reset."""
-        if self.code != "turmite":
-            return super()._get_reset_values()
-        return {"turmite_url": False, "turmite_api_key": False, "turmite_ipn_secret": False}
-
     @api.model
     def _get_compatible_providers(self, *args, report=None, **kwargs):
         """Override of `payment` to hide a Turmite provider without its credentials at checkout."""

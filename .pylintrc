@@ -9,4 +9,4 @@ enable=odoolint
 manifest-required-authors=Turmite
 license-allowed=LGPL-3
 readme-template-url=https://github.com/loruorg/turmite-odoo
-valid-odoo-versions=19.0
+valid-odoo-versions=18.0

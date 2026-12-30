@@ -40,7 +40,7 @@ class TestCheckout(TurmiteCommon):
         )
 
     def test_the_price_has_the_decimals_of_the_currency(self):
-        yen = self._enable_currency("JPY")
+        yen = self._prepare_currency("JPY")
         tx = self._create_transaction("redirect", amount=5000, currency_id=yen.id)
         self.assertEqual(tx._turmite_get_price(), "5000")
 
@@ -50,11 +50,11 @@ class TestCheckout(TurmiteCommon):
         with (
             patch.object(payment_transaction, "create_invoice", side_effect=error),
             self.assertLogs(payment_transaction.__name__, "ERROR") as logs,
+            self.assertRaises(ValidationError) as raised,
         ):
-            values = tx._get_processing_values()
-        self.assertEqual(values["state"], "error")
-        self.assertIn("could not start", values["state_message"])
-        self.assertNotIn("401", values["state_message"])
+            tx._get_processing_values()
+        self.assertIn("could not start", str(raised.exception))
+        self.assertNotIn("401", str(raised.exception))
         self.assertIn("HTTP 401 INVALID_API_KEY Invalid api key", logs.output[0])
 
     def test_the_provider_is_hidden_without_its_credentials(self):

@@ -45,4 +45,4 @@ class TurmiteCommon(PaymentCommon):
         }
 
     def apply_payment(self, tx, status, **values):
-        tx._process("turmite", self.make_payment(status, **values))
+        tx._process_notification_data(self.make_payment(status, **values))

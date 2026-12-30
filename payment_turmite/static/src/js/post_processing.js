@@ -1,15 +1,14 @@
-import { patch } from "@web/core/utils/patch";
-import { PaymentPostProcessing } from "@payment/interactions/post_processing";
+import paymentPostProcessing from "@payment/js/post_processing";
 
-patch(PaymentPostProcessing, {
+paymentPostProcessing.include({
     /**
      * Do not keep the customer on the status page until the network confirms the payment. The next
      * page says that the payment is not confirmed yet.
      *
      * @override
      */
-    getFinalStates(providerCode) {
-        const finalStates = super.getFinalStates(...arguments);
+    _getFinalStates(providerCode) {
+        const finalStates = this._super(...arguments);
         if (providerCode === "turmite") {
             finalStates.add("pending");
         }
