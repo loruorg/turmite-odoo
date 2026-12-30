@@ -9,7 +9,7 @@ Setup
 =====
 
 1. Install the module.
-2. Open *Website > Configuration > Payment Providers > Turmite*.
+2. Open *Website > Configuration > Payment Providers > Turmite* (*Payments* in Odoo 20).
 3. Fill in the URL of your Turmite server, an API key and the IPN secret of the project.
 4. Enable the provider and publish it.
 
