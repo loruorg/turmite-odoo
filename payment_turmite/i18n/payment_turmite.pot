@@ -1,0 +1,228 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_turmite
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 09:03+0000\n"
+"PO-Revision-Date: 2026-12-30 09:03+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_turmite
+#: model_terms:ir.ui.view,arch_db:payment_turmite.payment_provider_form
+msgid "API Key"
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields,field_description:payment_turmite.field_payment_transaction__turmite_amount_received
+msgid "Amount Received"
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields,help:payment_turmite.field_payment_provider__turmite_api_key
+msgid "An API key of the Turmite project. It starts with tm_."
+msgstr ""
+
+#. module: payment_turmite
+#. odoo-python
+#: code:addons/payment_turmite/models/payment_transaction.py:0
+msgid "Blockchain transaction: %s."
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields,field_description:payment_turmite.field_payment_provider__code
+msgid "Code"
+msgstr ""
+
+#. module: payment_turmite
+#: model:payment.method,name:payment_turmite.payment_method_turmite
+msgid "Crypto"
+msgstr ""
+
+#. module: payment_turmite
+#: model_terms:ir.ui.view,arch_db:payment_turmite.payment_provider_form
+msgid "IPN Secret"
+msgstr ""
+
+#. module: payment_turmite
+#: model_terms:payment.provider,pre_msg:payment_turmite.payment_provider_turmite
+msgid ""
+"Pay with cryptocurrency. The next page shows the amount and the address."
+msgstr ""
+
+#. module: payment_turmite
+#. odoo-python
+#: code:addons/payment_turmite/models/payment_transaction.py:0
+msgid "Payment %s"
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model,name:payment_turmite.model_payment_provider
+msgid "Payment Provider"
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model,name:payment_turmite.model_payment_transaction
+msgid "Payment Transaction"
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields,help:payment_turmite.field_payment_provider__turmite_ipn_secret
+msgid ""
+"The IPN secret of the same project. It proves that a payment update comes "
+"from your server."
+msgstr ""
+
+#. module: payment_turmite
+#. odoo-python
+#: code:addons/payment_turmite/models/payment_provider.py:0
+msgid "The Turmite URL must start with https:// or http://."
+msgstr ""
+
+#. module: payment_turmite
+#. odoo-python
+#: code:addons/payment_turmite/models/payment_transaction.py:0
+msgid ""
+"The crypto payment could not start. Try again, or select a different payment"
+" method."
+msgstr ""
+
+#. module: payment_turmite
+#: model_terms:payment.provider,pending_msg:payment_turmite.payment_provider_turmite
+msgid ""
+"The payment is not confirmed yet. The status changes when the network "
+"confirms the payment."
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields,help:payment_turmite.field_payment_provider__turmite_url
+msgid "The site URL of your Turmite server. It can have a path."
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields,help:payment_turmite.field_payment_provider__code
+msgid "The technical code of this payment provider."
+msgstr ""
+
+#. module: payment_turmite
+#. odoo-python
+#: code:addons/payment_turmite/models/payment_transaction.py:0
+msgid ""
+"Transaction %(reference)s is already paid. Turmite payment %(payment)s also "
+"finished with %(amount)s. Examine it for a double payment."
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields.selection,name:payment_turmite.selection__payment_provider__code__turmite
+#: model:payment.provider,name:payment_turmite.payment_provider_turmite
+msgid "Turmite"
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields,field_description:payment_turmite.field_payment_provider__turmite_api_key
+msgid "Turmite API Key"
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields,field_description:payment_turmite.field_payment_transaction__turmite_invoice_url
+msgid "Turmite Checkout"
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields,field_description:payment_turmite.field_payment_provider__turmite_ipn_secret
+msgid "Turmite IPN Secret"
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields,field_description:payment_turmite.field_payment_transaction__turmite_invoice_id
+msgid "Turmite Invoice"
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields,field_description:payment_turmite.field_payment_transaction__turmite_payment_status
+msgid "Turmite Status"
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields,field_description:payment_turmite.field_payment_provider__turmite_url
+msgid "Turmite URL"
+msgstr ""
+
+#. module: payment_turmite
+#. odoo-python
+#: code:addons/payment_turmite/models/payment_provider.py:0
+msgid "Turmite URL, API key or IPN secret missing"
+msgstr ""
+
+#. module: payment_turmite
+#. odoo-python
+#: code:addons/payment_turmite/models/payment_transaction.py:0
+msgid ""
+"Turmite payment %(payment)s (%(status)s) does not agree with this "
+"transaction: %(fields)s. Examine it in the Turmite dashboard."
+msgstr ""
+
+#. module: payment_turmite
+#. odoo-python
+#: code:addons/payment_turmite/models/payment_transaction.py:0
+msgid ""
+"Turmite payment %(payment)s finished: %(amount)s received on %(network)s."
+msgstr ""
+
+#. module: payment_turmite
+#. odoo-python
+#: code:addons/payment_turmite/models/payment_transaction.py:0
+msgid ""
+"Turmite payment %(payment)s is partially paid: %(received)s of %(due)s "
+"received."
+msgstr ""
+
+#. module: payment_turmite
+#. odoo-python
+#: code:addons/payment_turmite/models/payment_transaction.py:0
+msgid "Turmite payment %(payment)s received more funds: %(amount)s in total."
+msgstr ""
+
+#. module: payment_turmite
+#. odoo-python
+#: code:addons/payment_turmite/models/payment_transaction.py:0
+msgid "Turmite payment %(payment)s: %(status)s. Received: %(amount)s."
+msgstr ""
+
+#. module: payment_turmite
+#. odoo-python
+#: code:addons/payment_turmite/models/payment_transaction.py:0
+msgid "Turmite payment %s is refunded."
+msgstr ""
+
+#. module: payment_turmite
+#: model:ir.model.fields,field_description:payment_turmite.field_payment_transaction__turmite_updated_at
+msgid "Updated in Turmite"
+msgstr ""
+
+#. module: payment_turmite
+#: model_terms:payment.provider,auth_msg:payment_turmite.payment_provider_turmite
+msgid "Your payment has been authorized."
+msgstr ""
+
+#. module: payment_turmite
+#: model_terms:payment.provider,cancel_msg:payment_turmite.payment_provider_turmite
+msgid "Your payment has been cancelled."
+msgstr ""
+
+#. module: payment_turmite
+#: model_terms:payment.provider,done_msg:payment_turmite.payment_provider_turmite
+msgid "Your payment has been successfully processed."
+msgstr ""
+
+#. module: payment_turmite
+#: model_terms:ir.ui.view,arch_db:payment_turmite.payment_provider_form
+msgid "https://pay.example.com"
+msgstr ""
