@@ -1,0 +1,98 @@
+<section class="container py-5">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h1 style="color:#000; font-size:36px; margin-bottom:16px;">Turmite Crypto Payments</h1>
+            <p style="font-size:18px; color:#000;">
+                Take Bitcoin, Monero, USDT and USDC for online orders, invoices and sales orders. The coins go to
+                addresses that your own keys control.
+            </p>
+            <div class="alert alert-info" style="margin-top:24px;">
+                This app needs a Turmite server: a free, open-source payment gateway that you run yourself. The app
+                costs nothing, and Turmite takes no fee.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h2 style="color:#000; font-size:26px;">At checkout</h2>
+            <p>
+                The customer selects "Crypto" and goes to the checkout of your Turmite server. The page shows the
+                amount, the address and a QR code, and it works without JavaScript.
+            </p>
+            <img src="main_screenshot.png" alt="Crypto as a payment method in the Odoo checkout" class="img-fluid border" style="margin-top:16px;"/>
+            <img src="turmite.png" alt="The Turmite checkout with the amount and the coins" class="img-fluid border" style="margin-top:24px;"/>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h2 style="color:#000; font-size:26px;">What happens in Odoo</h2>
+            <ul>
+                <li>When the network confirms the payment, Odoo confirms the order and books the payment.</li>
+                <li>A partial payment stays pending. The message shows how much arrived.</li>
+                <li>A payment that expires cancels the transaction. A late payment still counts.</li>
+                <li>A refund that you mark in Turmite becomes a refund transaction in Odoo.</li>
+                <li>A payment with another price, currency or invoice than the transaction confirms nothing.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h2 style="color:#000; font-size:26px;">Set it up</h2>
+            <ol>
+                <li>Open Website, Configuration, Payment Providers, Turmite.</li>
+                <li>Fill in the URL of your Turmite server, an API key and the IPN secret of the project.</li>
+                <li>Enable the provider and publish it.</li>
+            </ol>
+            <img src="settings.png" alt="The Turmite settings in Odoo" class="img-fluid border" style="margin-top:16px;"/>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h2 style="color:#000; font-size:26px;">Coins and networks</h2>
+            <p>
+                Bitcoin, Monero, Ethereum, Base, Polygon, BNB Smart Chain, Tron, Solana and TON, with USDT and USDC on
+                the networks that have them. You turn them on in Turmite.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h2 style="color:#000; font-size:26px;">Data and security</h2>
+            <ul>
+                <li>The app sends the amount, the currency and the reference of a payment to your own Turmite server. It
+                    makes no other request and has no tracking.</li>
+                <li>The app holds no wallet keys and no funds.</li>
+                <li>Each payment update needs a valid signature that is not older than 5 minutes.</li>
+                <li>Only administrators can read the API key and the IPN secret.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h2 style="color:#000; font-size:26px;">Requirements</h2>
+            <p>
+                Odoo 18, 19 or 20 on Odoo.sh or on your own server, Community or Enterprise. A Turmite server that Odoo
+                can reach, and that can reach Odoo.
+            </p>
+            <p>Support: <a href="mailto:contact@turmite.com">contact@turmite.com</a></p>
+        </div>
+    </div>
+</section>

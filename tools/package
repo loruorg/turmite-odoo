@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Writes dist/payment_turmite-<version>.zip with the module folder.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+version=$(sed -n 's/.*"version": "\(.*\)",/\1/p' payment_turmite/__manifest__.py)
+mkdir -p dist
+rm -f "dist/payment_turmite-$version.zip"
+git archive --format=zip -o "dist/payment_turmite-$version.zip" HEAD payment_turmite
+echo "dist/payment_turmite-$version.zip"
