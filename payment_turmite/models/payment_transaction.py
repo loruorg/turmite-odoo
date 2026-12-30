@@ -137,12 +137,17 @@ class PaymentTransaction(models.Model):
     def _turmite_create_refund(self):
         """Record the refund that was made in Turmite as a child transaction."""
         # Odoo books no payment for a transaction that has a confirmed child, so book this one first.
-        self._post_process_with_lock()
+        if not self.is_post_processed:
+            self._post_process()
         refund_tx = self._create_child_transaction(
             self.amount, is_refund=True, provider_reference=self.provider_reference
         )
         refund_tx._set_done()
-        refund_tx._try_post_process()
+        self._turmite_trigger_post_processing()
+
+    def _turmite_trigger_post_processing(self):
+        # The customer can be gone from the status page that does this step.
+        self.env.ref("payment.cron_post_process_payment_tx")._trigger()
 
     def _turmite_update_unpaid(self, payment):
         payment_id, status = payment["payment_id"], payment["payment_status"]
@@ -168,6 +173,7 @@ class PaymentTransaction(models.Model):
             # Turmite accepts a deposit for one day after the payment window.
             self._set_done(extra_allowed_states=("cancel",))
             self._log_message_on_linked_documents(self._turmite_get_paid_note(payment, amount_received))
+            self._turmite_trigger_post_processing()
         elif status in ("expired", "failed"):
             self._set_canceled(
                 self.env._(

@@ -6,6 +6,7 @@
         <field name="image_128" type="bytes" file="payment_turmite/static/description/icon.png" />
         <field name="module_id" ref="base.module_payment_turmite" />
         <field name="redirect_form_view_id" ref="redirect_form" />
+        <field name="payment_method_ids" eval="[Command.set([ref('payment_method_turmite')])]" />
         <field name="pre_msg" type="html">
             <p>Pay with cryptocurrency. The next page shows the amount and the address.</p>
         </field>

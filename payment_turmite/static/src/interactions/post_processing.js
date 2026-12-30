@@ -1,7 +1,7 @@
 import { patch } from "@web/core/utils/patch";
-import { PaymentStatus } from "@payment/interactions/payment_status";
+import { PaymentPostProcessing } from "@payment/interactions/post_processing";
 
-patch(PaymentStatus, {
+patch(PaymentPostProcessing, {
     /**
      * Do not keep the customer on the status page until the network confirms the payment. The next
      * page says that the payment is not confirmed yet.

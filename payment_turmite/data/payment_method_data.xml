@@ -3,7 +3,6 @@
     <record id="payment_method_turmite" model="payment.method">
         <field name="name">Crypto</field>
         <field name="code">turmite</field>
-        <field name="provider_id" ref="payment_provider_turmite" />
         <field name="active" eval="False" />
         <field name="image" type="bytes" file="payment_turmite/static/img/turmite.png" />
     </record>

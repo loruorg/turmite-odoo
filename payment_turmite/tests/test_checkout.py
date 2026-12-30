@@ -59,7 +59,7 @@ class TestCheckout(TurmiteCommon):
 
     def test_the_provider_is_hidden_without_its_credentials(self):
         def find():
-            return self.env["payment.provider"]._find_available_providers(
+            return self.env["payment.provider"]._get_compatible_providers(
                 self.company_id, self.partner.id, self.amount, currency_id=self.currency.id
             )
 

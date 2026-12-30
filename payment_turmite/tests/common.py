@@ -24,7 +24,6 @@ class TurmiteCommon(PaymentCommon):
         cls.payment_method.active = True
         cls.payment_method_id = cls.payment_method.id
         cls.payment_method_code = cls.payment_method.code
-        cls.enable_process_patcher = False
 
     def create_turmite_transaction(self, **values):
         return self._create_transaction("redirect", **{"turmite_invoice_id": INVOICE_ID, **values})
@@ -46,4 +45,4 @@ class TurmiteCommon(PaymentCommon):
         }
 
     def apply_payment(self, tx, status, **values):
-        tx.with_context(payment_safe_write=True)._process(self.make_payment(status, **values))
+        tx._process("turmite", self.make_payment(status, **values))

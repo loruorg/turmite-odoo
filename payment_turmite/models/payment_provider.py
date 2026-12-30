@@ -53,9 +53,9 @@ class PaymentProvider(models.Model):
         return {"turmite_url": False, "turmite_api_key": False, "turmite_ipn_secret": False}
 
     @api.model
-    def _find_available_providers(self, *args, report=None, **kwargs):
+    def _get_compatible_providers(self, *args, report=None, **kwargs):
         """Override of `payment` to hide a Turmite provider without its credentials at checkout."""
-        providers = super()._find_available_providers(*args, report=report, **kwargs)
+        providers = super()._get_compatible_providers(*args, report=report, **kwargs)
         incomplete = providers.filtered(lambda p: p.code == "turmite" and not p._turmite_has_credentials())
         payment_utils.add_to_report(
             report,

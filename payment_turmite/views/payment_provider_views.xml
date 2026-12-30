@@ -10,21 +10,21 @@
                     name="turmite_url"
                     placeholder="https://pay.example.com"
                     invisible="code != 'turmite'"
-                    required="code == 'turmite' and is_live"
+                    required="code == 'turmite' and state != 'disabled'"
                 />
                 <field
                     name="turmite_api_key"
                     string="API Key"
-                    widget="password"
+                    password="True"
                     invisible="code != 'turmite'"
-                    required="code == 'turmite' and is_live"
+                    required="code == 'turmite' and state != 'disabled'"
                 />
                 <field
                     name="turmite_ipn_secret"
                     string="IPN Secret"
-                    widget="password"
+                    password="True"
                     invisible="code != 'turmite'"
-                    required="code == 'turmite' and is_live"
+                    required="code == 'turmite' and state != 'disabled'"
                 />
             </group>
         </field>

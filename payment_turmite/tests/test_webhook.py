@@ -48,7 +48,6 @@ class TestWebhook(TurmiteCommon, PaymentHttpCommon):
             response = self.send(self.make_body("finished"))
             self.assertEqual(response.status_code, 200)
             self.assertEqual(response.json(), {"ok": True})
-        self._run_processing()
         self.assertEqual(tx.state, "done")
         self.assertEqual(tx.provider_reference, PAYMENT_ID)
 
@@ -66,7 +65,7 @@ class TestWebhook(TurmiteCommon, PaymentHttpCommon):
         ):
             with self.subTest(changes):
                 self.assertEqual(self.send(body, **changes).status_code, 401)
-        self.assertFalse(tx.payment_data_ids)
+        self.assertEqual(tx.state, "draft")
 
     def test_a_body_that_is_not_json_is_refused(self):
         self.assertEqual(self.send(b"{").status_code, 400)
