@@ -63,6 +63,7 @@ class PaymentTransaction(models.Model):
         if self.provider_code != "turmite":
             return
 
+        self._turmite_lock()
         differences = self._turmite_find_differences(notification_data)
         if differences:
             self._turmite_report_differences(notification_data, differences)
@@ -72,6 +73,16 @@ class PaymentTransaction(models.Model):
             self._turmite_update_unpaid(notification_data)
         if self.state != "draft" and not self.is_post_processed:
             self._turmite_trigger_post_processing()
+
+    def _turmite_lock(self):
+        """Let two payment updates that arrive at the same moment change the transaction one by one.
+
+        When the first one changed the row, PostgreSQL stops the second one with a serialization error,
+        and Odoo runs that request again.
+        """
+        self.env.cr.execute(
+            "SELECT 1 FROM payment_transaction WHERE id = %s FOR NO KEY UPDATE", [self.id], log_exceptions=False
+        )
 
     def _turmite_find_differences(self, payment):
         """Return the names of the fields of a payment that do not agree with the transaction."""
