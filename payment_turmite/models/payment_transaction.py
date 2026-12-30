@@ -17,6 +17,7 @@ class PaymentTransaction(models.Model):
     turmite_invoice_url = fields.Char(string="Turmite Checkout", copy=False, readonly=True)
     turmite_payment_status = fields.Char(string="Turmite Status", copy=False, readonly=True)
     turmite_amount_received = fields.Char(string="Amount Received", copy=False, readonly=True)
+    turmite_updated_at = fields.Char(string="Updated in Turmite", copy=False, readonly=True)
 
     # === Checkout === #
 
@@ -159,8 +160,11 @@ class PaymentTransaction(models.Model):
         current_id = self.provider_reference
         if current_id and is_older_payment(payment_id, current_id) and status != "finished":
             return  # The customer selected another coin after this payment.
-        if payment_id == current_id and self.turmite_payment_status == "refunded":
-            return  # A refund is final. This is a late delivery of an earlier status.
+        updated_at = payment.get("updated_at") or ""
+        if payment_id == current_id:
+            is_late = updated_at < (self.turmite_updated_at or "")  # Updates can arrive in the wrong order.
+            if self.turmite_payment_status == "refunded" or (is_late and status != "finished"):
+                return
 
         amount_received = self._turmite_format_received(payment)
         self.write(
@@ -168,6 +172,7 @@ class PaymentTransaction(models.Model):
                 "provider_reference": payment_id,
                 "turmite_payment_status": status,
                 "turmite_amount_received": amount_received,
+                "turmite_updated_at": updated_at,
             }
         )
         if status in ("confirming", "confirmed"):
