@@ -2,7 +2,6 @@ import logging
 from decimal import Decimal, InvalidOperation
 
 from odoo import fields, models
-from odoo.tools import urls
 
 from ..tools.api import TurmiteError, create_invoice
 from ..tools.ipn import is_older_payment
@@ -37,7 +36,7 @@ class PaymentTransaction(models.Model):
         return {"api_url": invoice_url}
 
     def _turmite_create_invoice(self):
-        status_url = urls.urljoin(self.provider_id.get_base_url(), "/payment/status")
+        status_url = self.provider_id._turmite_build_url("/payment/status")
         return create_invoice(
             self.provider_id.turmite_url,
             self.provider_id.turmite_api_key,

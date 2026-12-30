@@ -1,6 +1,5 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
-from odoo.tools import urls
 
 from odoo.addons.payment import utils as payment_utils
 
@@ -72,7 +71,10 @@ class PaymentProvider(models.Model):
 
     def _turmite_get_webhook_url(self):
         # Each company has its own provider and secret, so the ID in the URL selects the secret.
-        return urls.urljoin(self.get_base_url(), f"{TurmiteWebhook._webhook_url}/{self.id}")
+        return self._turmite_build_url(f"{TurmiteWebhook._webhook_url}/{self.id}")
+
+    def _turmite_build_url(self, path):
+        return self.get_base_url().rstrip("/") + path
 
     def _turmite_find_transaction(self, payment):
         """Return the transaction that a Turmite payment object is for, or an empty recordset."""
