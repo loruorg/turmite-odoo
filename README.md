@@ -24,7 +24,8 @@ Each Odoo version has its own branch: `18.0`, `19.0` and `20.0`. The module need
 
 ## Settings
 
-Open **Website > Configuration > Payment Providers > Turmite** (or **Invoicing > Configuration**).
+Open **Website > Configuration > Payment Providers > Turmite**. In Odoo 20, the menu is **Website > Configuration >
+Payments**. Without the Website app, the providers are in **Invoicing > Configuration**.
 
 | Setting | Value |
 | --- | --- |
@@ -35,7 +36,7 @@ Open **Website > Configuration > Payment Providers > Turmite** (or **Invoicing >
 | Published | On, so that customers see it |
 
 Customers see the payment method only when the URL, the key and the secret are set. Its name is "Crypto". To
-change it, open the payment method in the provider. The text below it is the **Help Message** in **Messages**.
+change it, open the payment method from the provider. The text below it is the **Help Message** in **Messages**.
 
 Each company has its own provider and settings. The module has no list of currencies: Turmite needs a rate for the
 currency of the order, and without one the payment does not start.
