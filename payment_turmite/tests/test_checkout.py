@@ -64,6 +64,8 @@ class TestCheckout(TurmiteCommon):
             )
 
         self.assertIn(self.turmite, find())
+        # Odoo refuses to save a provider like this, but a neutralized database has one.
+        self.patch(type(self.turmite), "_check_required_if_provider", lambda _providers: None)
         for field in ("turmite_url", "turmite_api_key", "turmite_ipn_secret"):
             with self.subTest(field):
                 value = self.turmite[field]
