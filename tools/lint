@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+uvx ruff check .
+uvx ruff format --check .
+uvx --from pylint-odoo pylint --rcfile=.pylintrc payment_turmite

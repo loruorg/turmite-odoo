@@ -161,7 +161,8 @@ class PaymentTransaction(models.Model):
             }
         )
         if status in ("confirming", "confirmed"):
-            self._set_pending()
+            if self.state == "draft":
+                self._set_pending()
         elif status == "partially_paid":
             self._turmite_set_partially_paid(payment, amount_received)
         elif status == "finished":
