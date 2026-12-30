@@ -70,6 +70,8 @@ class PaymentTransaction(models.Model):
             self._turmite_update_paid(notification_data)
         else:
             self._turmite_update_unpaid(notification_data)
+        if self.state != "draft" and not self.is_post_processed:
+            self._turmite_trigger_post_processing()
 
     def _turmite_find_differences(self, payment):
         """Return the names of the fields of a payment that do not agree with the transaction."""
@@ -138,7 +140,7 @@ class PaymentTransaction(models.Model):
         self._turmite_trigger_post_processing()
 
     def _turmite_trigger_post_processing(self):
-        # The customer can be gone from the status page that does this step.
+        # The status page does this step, but the customer can be gone.
         self.env.ref("payment.cron_post_process_payment_tx")._trigger()
 
     def _turmite_update_unpaid(self, payment):
@@ -166,7 +168,6 @@ class PaymentTransaction(models.Model):
             # Turmite accepts a deposit for one day after the payment window.
             self._set_done(extra_allowed_states=("cancel",))
             self._log_message_on_linked_documents(self._turmite_get_paid_note(payment, amount_received))
-            self._turmite_trigger_post_processing()
         elif status in ("expired", "failed"):
             self._set_canceled(
                 self.env._(
