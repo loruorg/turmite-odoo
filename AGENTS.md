@@ -13,8 +13,9 @@ Odoo payment provider for Turmite, a self-hosted crypto payment gateway. Public 
 - `tools/lint`, then `tools/test` (Docker, the Odoo image of the branch).
 - After a change of the checkout or the webhook, pay an order in a real shop against a Turmite server in demo
   mode: paid, half paid and then the rest, refunded, wrong signature, wrong amount, the same IPN two times.
-- After a change of a text: `odoo -d test --i18n-export=payment_turmite.pot --modules=payment_turmite`, then
-  replace `i18n/payment_turmite.pot`.
+- After a change of a text, export `i18n/payment_turmite.pot` again in a database with the module:
+  `odoo i18n export -d DATABASE payment_turmite` in 19 and 20, `odoo -d DATABASE --modules=payment_turmite
+  --i18n-export=payment_turmite.pot --stop-after-init` in 18.
 
 ## Release
 
