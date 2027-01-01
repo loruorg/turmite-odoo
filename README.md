@@ -4,7 +4,7 @@ Take Bitcoin, Monero, USDT and USDC in Odoo through your own [Turmite](https://t
 adds a payment provider for eCommerce orders, invoices and sales orders. The customer pays on the Turmite
 checkout, and a signed payment update (IPN) from your server confirms the payment in Odoo.
 
-[Turmite](https://github.com/loruorg/turmite) is a free, open-source crypto payment gateway that you run on
+[Turmite](https://github.com/turmitehq/turmite) is a free, open-source crypto payment gateway that you run on
 your own server.
 
 ## Requirements
@@ -72,7 +72,7 @@ Deliveries** shows the answer of Odoo to each update.
 The Odoo log has the reason when a payment does not start.
 
 The full guide is at <https://turmite.com/docs/odoo/>. Report a problem in the
-[issues](https://github.com/loruorg/turmite-odoo/issues).
+[issues](https://github.com/turmitehq/turmite-odoo/issues).
 
 ## Development
 

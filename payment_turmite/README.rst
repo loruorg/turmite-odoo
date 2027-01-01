@@ -14,4 +14,4 @@ Setup
 4. Enable the provider and publish it.
 
 The full guide is at https://turmite.com/docs/odoo/.
-Report a problem at https://github.com/loruorg/turmite-odoo/issues.
+Report a problem at https://github.com/turmitehq/turmite-odoo/issues.
