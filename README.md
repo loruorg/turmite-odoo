@@ -18,7 +18,8 @@ Each Odoo version has its own branch: `18.0`, `19.0` and `20.0`. The module need
 
 ## Install
 
-1. Put the folder `payment_turmite` of the branch for your version in your addons folder. On Odoo.sh, add
+1. Download the module from the [Odoo Apps Store](https://apps.odoo.com/apps/modules/19.0/payment_turmite), or use the
+   branch for your version. Put the folder `payment_turmite` in your addons folder. On Odoo.sh, add
    this repository as a submodule.
 2. In **Apps**, click **Update Apps List** and activate **Turmite Crypto Payments**.
 
