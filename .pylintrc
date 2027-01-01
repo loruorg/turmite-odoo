@@ -8,5 +8,5 @@ enable=odoolint
 [ODOOLINT]
 manifest-required-authors=Turmite
 license-allowed=LGPL-3
-readme-template-url=https://github.com/loruorg/turmite-odoo
+readme-template-url=https://github.com/turmitehq/turmite-odoo
 valid-odoo-versions=18.0
