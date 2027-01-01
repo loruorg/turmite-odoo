@@ -34,7 +34,7 @@ msgid ""
 "4. Enable the provider and publish it.\n"
 "\n"
 "The full guide is at https://turmite.com/docs/odoo/.\n"
-"Report a problem at https://github.com/loruorg/turmite-odoo/issues.\n"
+"Report a problem at https://github.com/turmitehq/turmite-odoo/issues.\n"
 msgstr ""
 
 #. module: payment_turmite
